@@ -1,9 +1,9 @@
 using System.Diagnostics;
 using System.IO;
-using Microsoft.Win32;
 using System.Windows;
 using LetterGenerator.Models;
 using LetterGenerator.Services;
+using Microsoft.Win32;
 
 namespace LetterGenerator;
 
@@ -17,22 +17,50 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+
         _templatePath = Path.Combine(AppContext.BaseDirectory, "Templates", "LetterTemplate.docx");
         _outputDirectory = Path.Combine(AppContext.BaseDirectory, "Output");
 
-        LetterDatePicker.SelectedDate = DateTime.Today;
         OutputDirectoryTextBox.Text = _outputDirectory;
-        TemplatePathTextBlock.Text = _templatePath;
+        TemplatePathTextBlock.Text = $"Шаблон: {_templatePath}";
+        LetterDatePicker.SelectedDate = new DateTime(2003, 9, 1);
+
+        HeaderDateTextBox.Text = "01-09-2003";
+        HeaderTimeTextBox.Text = "10:17";
+        HeaderDurationTextBox.Text = "0:12";
+        HeaderFromNameTextBox.Text = "INEX";
+        HeaderFromNumberTextBox.Text = "2280979";
+        HeaderToNumberTextBox.Text = "2381529";
+        HeaderPageTextBox.Text = "01/01";
+
+        SenderCompanyMarkTextBox.Text = "ИНБ";
+        SenderCompanyTypeTextBox.Text = "Акционерный коммерческий банк";
+        SenderCompanyNameTextBox.Text = "«ИНЕКСБАНК»";
+        SenderAddressLineTextBox.Text = "ул. Лубянка, 10, стр. 2";
+        SenderCityLineTextBox.Text = "Москва, Россия, 120440";
+        SenderPhoneTextBox.Text = "тел. (095) 228 09 78";
+        SenderFaxTextBox.Text = "факс 228 09 79";
+        SenderEmailTextBox.Text = "ineks@msk.ru";
 
         RecipientPostTextBox.Text = "Генеральному директору";
-        RecipientNameTextBox.Text = "Стрешневу И.К.";
         RecipientOrganizationTextBox.Text = "ООО \"Художественная школа имени Репина\"";
-        LetterNumberTextBox.Text = "1-5/29";
-        LetterSubjectTextBox.Text = "Уведомление о задолженности";
-        LetterBodyTextBox.Text = "Сообщаем Вам, что по состоянию на текущую дату организация имеет задолженность перед банком в размере 500 000 рублей.\r\n\r\nПросим письменно известить нас о сроках погашения долга до 30.04.2026.\r\n\r\nВ случае отказа мы будем вынуждены обратиться в судебные органы для взыскания задолженности.";
-        SenderNameTextBox.Text = "Сокурова Нина Георгиевна";
+        RecipientNameTextBox.Text = "И.К. Стрешневу";
+        RecipientFaxTextBox.Text = "факс 238 15 29";
+
+        LetterNumberTextBox.Text = "1 - 5/29";
+        ReferenceNumberTextBox.Text = "________";
+        ReferenceDateTextBox.Text = "________";
+        GreetingTextBox.Text = "Уважаемый Игорь Корнеевич!";
+
         SenderPostTextBox.Text = "Конкурсный управляющий";
-        ContactInfoTextBox.Text = "Тел.: 228 09 81\r\nE-mail: office@example.com";
+        SignatoryNameTextBox.Text = "А.В.Ростовцев";
+        ContactPersonTextBox.Text = "Сокурова Нина Георгиевна";
+        ContactPhoneTextBox.Text = "228 09 81";
+
+        LetterBodyTextBox.Text =
+            "Сообщаем Вам, что 00.00.2003 Арбитражным судом г. Москвы АКБ \"Инексбанк\" признан банкротом. Открыто конкурсное производство. ООО \"Художественная школа имени Репина\" является дебитором \"Инексбанка\" с суммой задолженности 500 000 (Пятьсот тысяч) руб. по кредитному договору от 00.00.1999 № 284-КД - 99.\r\n" +
+            "Просим Вас письменно известить нас о сроках погашения долга до 00.00.2003.\r\n" +
+            "В случае отказа мы будем вынуждены обратиться в судебные органы о принудительном взыскании задолженности.";
     }
 
     private void ChooseFolderButton_Click(object sender, RoutedEventArgs e)
@@ -49,7 +77,7 @@ public partial class MainWindow : Window
         {
             _outputDirectory = dialog.FolderName;
             OutputDirectoryTextBox.Text = _outputDirectory;
-            SetStatus("Выбрана новая папка сохранения.", isError: false);
+            SetStatus("Выбрана новая папка сохранения.", false);
         }
     }
 
@@ -64,14 +92,14 @@ public partial class MainWindow : Window
             _lastGeneratedFilePath = generatedPath;
             GeneratedFilePathTextBlock.Text = generatedPath;
             OpenFileButton.IsEnabled = true;
-            SetStatus("Документ успешно создан.", isError: false);
+            SetStatus("Документ успешно создан по макету из примера.", false);
         }
         catch (Exception exception)
         {
-            OpenFileButton.IsEnabled = false;
             _lastGeneratedFilePath = null;
+            OpenFileButton.IsEnabled = false;
             GeneratedFilePathTextBlock.Text = string.Empty;
-            SetStatus(exception.Message, isError: true);
+            SetStatus(exception.Message, true);
         }
     }
 
@@ -79,7 +107,7 @@ public partial class MainWindow : Window
     {
         if (string.IsNullOrWhiteSpace(_lastGeneratedFilePath) || !File.Exists(_lastGeneratedFilePath))
         {
-            SetStatus("Готовый файл не найден. Сначала сгенерируйте документ заново.", isError: true);
+            SetStatus("Готовый файл не найден. Сначала сгенерируйте документ заново.", true);
             OpenFileButton.IsEnabled = false;
             return;
         }
@@ -98,24 +126,37 @@ public partial class MainWindow : Window
             throw new FileNotFoundException("Шаблон LetterTemplate.docx не найден рядом с приложением.");
         }
 
-        var recipientPost = ReadRequiredField(RecipientPostTextBox.Text, "должность адресата");
-        var recipientName = ReadRequiredField(RecipientNameTextBox.Text, "ФИО адресата");
-        var recipientOrganization = ReadRequiredField(RecipientOrganizationTextBox.Text, "организация адресата");
-        var letterBody = ReadRequiredField(LetterBodyTextBox.Text, "текст письма");
-        var senderName = ReadRequiredField(SenderNameTextBox.Text, "имя подписанта");
-
         return new LetterData
         {
-            RecipientPost = recipientPost,
-            RecipientName = recipientName,
-            RecipientOrganization = recipientOrganization,
+            HeaderDate = ReadRequiredField(HeaderDateTextBox.Text, "дата в строке факса"),
+            HeaderTime = ReadRequiredField(HeaderTimeTextBox.Text, "время в строке факса"),
+            HeaderDuration = ReadRequiredField(HeaderDurationTextBox.Text, "длительность в строке факса"),
+            HeaderFromName = ReadRequiredField(HeaderFromNameTextBox.Text, "поле FROM"),
+            HeaderFromNumber = ReadRequiredField(HeaderFromNumberTextBox.Text, "номер отправителя"),
+            HeaderToNumber = ReadRequiredField(HeaderToNumberTextBox.Text, "номер получателя"),
+            HeaderPage = ReadRequiredField(HeaderPageTextBox.Text, "номер страницы"),
+            SenderCompanyMark = ReadRequiredField(SenderCompanyMarkTextBox.Text, "марка отправителя"),
+            SenderCompanyType = ReadRequiredField(SenderCompanyTypeTextBox.Text, "тип организации"),
+            SenderCompanyName = ReadRequiredField(SenderCompanyNameTextBox.Text, "название фирмы"),
+            SenderAddressLine = ReadRequiredField(SenderAddressLineTextBox.Text, "адрес отправителя"),
+            SenderCityLine = ReadRequiredField(SenderCityLineTextBox.Text, "город и индекс"),
+            SenderPhone = ReadRequiredField(SenderPhoneTextBox.Text, "телефон отправителя"),
+            SenderFax = ReadRequiredField(SenderFaxTextBox.Text, "факс отправителя"),
+            SenderEmail = ReadRequiredField(SenderEmailTextBox.Text, "email отправителя"),
+            RecipientPost = ReadRequiredField(RecipientPostTextBox.Text, "должность адресата"),
+            RecipientOrganization = ReadRequiredField(RecipientOrganizationTextBox.Text, "организация адресата"),
+            RecipientName = ReadRequiredField(RecipientNameTextBox.Text, "ФИО адресата"),
+            RecipientFax = ReadRequiredField(RecipientFaxTextBox.Text, "факс адресата"),
             LetterDate = (LetterDatePicker.SelectedDate ?? DateTime.Today).ToString("dd.MM.yyyy"),
-            LetterNumber = string.IsNullOrWhiteSpace(LetterNumberTextBox.Text) ? "б/н" : LetterNumberTextBox.Text.Trim(),
-            LetterSubject = string.IsNullOrWhiteSpace(LetterSubjectTextBox.Text) ? "Без темы" : LetterSubjectTextBox.Text.Trim(),
-            LetterBody = letterBody,
-            SenderName = senderName,
-            SenderPost = string.IsNullOrWhiteSpace(SenderPostTextBox.Text) ? "Подпись" : SenderPostTextBox.Text.Trim(),
-            ContactInfo = string.IsNullOrWhiteSpace(ContactInfoTextBox.Text) ? "Контактные данные не указаны" : ContactInfoTextBox.Text.Trim(),
+            LetterNumber = ReadRequiredField(LetterNumberTextBox.Text, "номер письма"),
+            ReferenceNumber = ReadRequiredField(ReferenceNumberTextBox.Text, "номер входящего письма"),
+            ReferenceDate = ReadRequiredField(ReferenceDateTextBox.Text, "дата входящего письма"),
+            Greeting = ReadRequiredField(GreetingTextBox.Text, "обращение"),
+            LetterBody = ReadRequiredField(LetterBodyTextBox.Text, "основной текст письма"),
+            SenderPost = ReadRequiredField(SenderPostTextBox.Text, "должность подписанта"),
+            SignatoryName = ReadRequiredField(SignatoryNameTextBox.Text, "ФИО подписанта"),
+            ContactPerson = ReadRequiredField(ContactPersonTextBox.Text, "контактное лицо"),
+            ContactPhone = ReadRequiredField(ContactPhoneTextBox.Text, "контактный телефон"),
         };
     }
 

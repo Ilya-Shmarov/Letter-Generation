@@ -5,10 +5,10 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d"
         Title="Генератор писем DOCX"
-        Height="820"
-        Width="980"
-        MinHeight="760"
-        MinWidth="900"
+        Height="980"
+        Width="1180"
+        MinHeight="860"
+        MinWidth="1060"
         WindowStartupLocation="CenterScreen">
     <Grid Background="#F4F1EA">
         <Grid.RowDefinitions>
@@ -27,26 +27,132 @@
                 <TextBlock FontSize="28"
                            FontWeight="SemiBold"
                            Foreground="#332A1E"
-                           Text="Автоматическая генерация писем" />
+                           Text="Генератор письма по образцу" />
                 <TextBlock Margin="0,8,0,0"
                            FontSize="15"
                            Foreground="#6B5B45"
                            TextWrapping="Wrap"
-                           Text="Заполните реквизиты письма, выберите папку сохранения и создайте новый DOCX на основе шаблона Open XML." />
+                           Text="Заполняются все реквизиты письма: строка факса, данные банка, адресат, номер и дата, текст, подписи и контакты." />
             </StackPanel>
         </Border>
 
         <ScrollViewer Grid.Row="1"
                       Margin="24,0,24,12"
                       VerticalScrollBarVisibility="Auto">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="32" />
-                    <ColumnDefinition Width="*" />
-                </Grid.ColumnDefinitions>
+            <StackPanel>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="24" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
 
-                <Border Grid.Column="0"
+                    <Border Grid.Column="0"
+                            Padding="20"
+                            Background="#FFFDFC"
+                            BorderBrush="#D9CFBF"
+                            BorderThickness="1"
+                            CornerRadius="18">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="190" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <TextBlock Grid.ColumnSpan="2"
+                                       Margin="0,0,0,18"
+                                       FontSize="20"
+                                       FontWeight="SemiBold"
+                                       Foreground="#332A1E"
+                                       Text="Строка факса" />
+
+                            <TextBlock Grid.Row="1" VerticalAlignment="Center" Text="Дата" />
+                            <TextBox x:Name="HeaderDateTextBox" Grid.Row="1" Grid.Column="1" Margin="12,0,0,12" Padding="8" />
+
+                            <TextBlock Grid.Row="2" VerticalAlignment="Center" Text="Время" />
+                            <TextBox x:Name="HeaderTimeTextBox" Grid.Row="2" Grid.Column="1" Margin="12,0,0,12" Padding="8" />
+
+                            <TextBlock Grid.Row="3" VerticalAlignment="Center" Text="Длительность" />
+                            <TextBox x:Name="HeaderDurationTextBox" Grid.Row="3" Grid.Column="1" Margin="12,0,0,12" Padding="8" />
+
+                            <TextBlock Grid.Row="4" VerticalAlignment="Center" Text="От кого" />
+                            <TextBox x:Name="HeaderFromNameTextBox" Grid.Row="4" Grid.Column="1" Margin="12,0,0,12" Padding="8" />
+
+                            <TextBlock Grid.Row="5" VerticalAlignment="Center" Text="Номер отправителя" />
+                            <TextBox x:Name="HeaderFromNumberTextBox" Grid.Row="5" Grid.Column="1" Margin="12,0,0,12" Padding="8" />
+
+                            <TextBlock Grid.Row="6" VerticalAlignment="Center" Text="Номер получателя" />
+                            <TextBox x:Name="HeaderToNumberTextBox" Grid.Row="6" Grid.Column="1" Margin="12,0,0,12" Padding="8" />
+
+                            <TextBlock Grid.Row="7" VerticalAlignment="Center" Text="Страница" />
+                            <TextBox x:Name="HeaderPageTextBox" Grid.Row="7" Grid.Column="1" Margin="12,0,0,0" Padding="8" />
+                        </Grid>
+                    </Border>
+
+                    <Border Grid.Column="2"
+                            Padding="20"
+                            Background="#FFFDFC"
+                            BorderBrush="#D9CFBF"
+                            BorderThickness="1"
+                            CornerRadius="18">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="190" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <TextBlock Grid.ColumnSpan="2"
+                                       Margin="0,0,0,18"
+                                       FontSize="20"
+                                       FontWeight="SemiBold"
+                                       Foreground="#332A1E"
+                                       Text="Реквизиты отправителя" />
+
+                            <TextBlock Grid.Row="1" VerticalAlignment="Center" Text="Марка" />
+                            <TextBox x:Name="SenderCompanyMarkTextBox" Grid.Row="1" Grid.Column="1" Margin="12,0,0,12" Padding="8" />
+
+                            <TextBlock Grid.Row="2" VerticalAlignment="Center" Text="Тип организации" />
+                            <TextBox x:Name="SenderCompanyTypeTextBox" Grid.Row="2" Grid.Column="1" Margin="12,0,0,12" Padding="8" />
+
+                            <TextBlock Grid.Row="3" VerticalAlignment="Center" Text="Название фирмы" />
+                            <TextBox x:Name="SenderCompanyNameTextBox" Grid.Row="3" Grid.Column="1" Margin="12,0,0,12" Padding="8" />
+
+                            <TextBlock Grid.Row="4" VerticalAlignment="Center" Text="Адрес" />
+                            <TextBox x:Name="SenderAddressLineTextBox" Grid.Row="4" Grid.Column="1" Margin="12,0,0,12" Padding="8" />
+
+                            <TextBlock Grid.Row="5" VerticalAlignment="Center" Text="Город / индекс" />
+                            <TextBox x:Name="SenderCityLineTextBox" Grid.Row="5" Grid.Column="1" Margin="12,0,0,12" Padding="8" />
+
+                            <TextBlock Grid.Row="6" VerticalAlignment="Center" Text="Телефон" />
+                            <TextBox x:Name="SenderPhoneTextBox" Grid.Row="6" Grid.Column="1" Margin="12,0,0,12" Padding="8" />
+
+                            <TextBlock Grid.Row="7" VerticalAlignment="Center" Text="Факс" />
+                            <TextBox x:Name="SenderFaxTextBox" Grid.Row="7" Grid.Column="1" Margin="12,0,0,0" Padding="8" />
+                        </Grid>
+                    </Border>
+                </Grid>
+
+                <Border Margin="0,24,0,0"
                         Padding="20"
                         Background="#FFFDFC"
                         BorderBrush="#D9CFBF"
@@ -65,139 +171,110 @@
                             <RowDefinition Height="Auto" />
                         </Grid.RowDefinitions>
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="170" />
+                            <ColumnDefinition Width="190" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="24" />
+                            <ColumnDefinition Width="190" />
                             <ColumnDefinition Width="*" />
                         </Grid.ColumnDefinitions>
 
-                        <TextBlock Grid.ColumnSpan="2"
+                        <TextBlock Grid.ColumnSpan="5"
                                    Margin="0,0,0,18"
                                    FontSize="20"
                                    FontWeight="SemiBold"
                                    Foreground="#332A1E"
-                                   Text="Данные адресата" />
+                                   Text="Адресат, документ и подписи" />
 
-                        <TextBlock Grid.Row="1" VerticalAlignment="Center" Text="Должность" />
+                        <TextBlock Grid.Row="1" VerticalAlignment="Center" Text="Должность адресата" />
                         <TextBox x:Name="RecipientPostTextBox" Grid.Row="1" Grid.Column="1" Margin="12,0,0,12" Padding="8" />
+                        <TextBlock Grid.Row="1" Grid.Column="3" VerticalAlignment="Center" Text="Дата письма" />
+                        <DatePicker x:Name="LetterDatePicker" Grid.Row="1" Grid.Column="4" Margin="12,0,0,12" SelectedDateFormat="Short" />
 
-                        <TextBlock Grid.Row="2" VerticalAlignment="Center" Text="ФИО" />
-                        <TextBox x:Name="RecipientNameTextBox" Grid.Row="2" Grid.Column="1" Margin="12,0,0,12" Padding="8" />
+                        <TextBlock Grid.Row="2" VerticalAlignment="Center" Text="Организация адресата" />
+                        <TextBox x:Name="RecipientOrganizationTextBox" Grid.Row="2" Grid.Column="1" Margin="12,0,0,12" Padding="8" />
+                        <TextBlock Grid.Row="2" Grid.Column="3" VerticalAlignment="Center" Text="Номер письма" />
+                        <TextBox x:Name="LetterNumberTextBox" Grid.Row="2" Grid.Column="4" Margin="12,0,0,12" Padding="8" />
 
-                        <TextBlock Grid.Row="3" VerticalAlignment="Center" Text="Организация" />
-                        <TextBox x:Name="RecipientOrganizationTextBox" Grid.Row="3" Grid.Column="1" Margin="12,0,0,12" Padding="8" />
+                        <TextBlock Grid.Row="3" VerticalAlignment="Center" Text="ФИО адресата" />
+                        <TextBox x:Name="RecipientNameTextBox" Grid.Row="3" Grid.Column="1" Margin="12,0,0,12" Padding="8" />
+                        <TextBlock Grid.Row="3" Grid.Column="3" VerticalAlignment="Center" Text="На №" />
+                        <TextBox x:Name="ReferenceNumberTextBox" Grid.Row="3" Grid.Column="4" Margin="12,0,0,12" Padding="8" />
 
-                        <TextBlock Grid.Row="4" VerticalAlignment="Center" Text="Дата письма" />
-                        <DatePicker x:Name="LetterDatePicker" Grid.Row="4" Grid.Column="1" Margin="12,0,0,12" SelectedDateFormat="Short" />
+                        <TextBlock Grid.Row="4" VerticalAlignment="Center" Text="Факс адресата" />
+                        <TextBox x:Name="RecipientFaxTextBox" Grid.Row="4" Grid.Column="1" Margin="12,0,0,12" Padding="8" />
+                        <TextBlock Grid.Row="4" Grid.Column="3" VerticalAlignment="Center" Text="От даты" />
+                        <TextBox x:Name="ReferenceDateTextBox" Grid.Row="4" Grid.Column="4" Margin="12,0,0,12" Padding="8" />
 
-                        <TextBlock Grid.Row="5" VerticalAlignment="Center" Text="Номер письма" />
-                        <TextBox x:Name="LetterNumberTextBox" Grid.Row="5" Grid.Column="1" Margin="12,0,0,12" Padding="8" />
+                        <TextBlock Grid.Row="5" VerticalAlignment="Center" Text="Обращение" />
+                        <TextBox x:Name="GreetingTextBox" Grid.Row="5" Grid.Column="1" Margin="12,0,0,12" Padding="8" />
+                        <TextBlock Grid.Row="5" Grid.Column="3" VerticalAlignment="Center" Text="Должность подписанта" />
+                        <TextBox x:Name="SenderPostTextBox" Grid.Row="5" Grid.Column="4" Margin="12,0,0,12" Padding="8" />
 
-                        <TextBlock Grid.Row="6" VerticalAlignment="Center" Text="Тема" />
-                        <TextBox x:Name="LetterSubjectTextBox" Grid.Row="6" Grid.Column="1" Margin="12,0,0,12" Padding="8" />
+                        <TextBlock Grid.Row="6" VerticalAlignment="Center" Text="Email отправителя" />
+                        <TextBox x:Name="SenderEmailTextBox" Grid.Row="6" Grid.Column="1" Margin="12,0,0,12" Padding="8" />
+                        <TextBlock Grid.Row="6" Grid.Column="3" VerticalAlignment="Center" Text="ФИО подписанта" />
+                        <TextBox x:Name="SignatoryNameTextBox" Grid.Row="6" Grid.Column="4" Margin="12,0,0,12" Padding="8" />
 
-                        <TextBlock Grid.Row="7" VerticalAlignment="Top" Margin="0,8,0,0" Text="Текст письма" />
+                        <TextBlock Grid.Row="7" VerticalAlignment="Center" Text="Контактное лицо" />
+                        <TextBox x:Name="ContactPersonTextBox" Grid.Row="7" Grid.Column="1" Margin="12,0,0,12" Padding="8" />
+                        <TextBlock Grid.Row="7" Grid.Column="3" VerticalAlignment="Center" Text="Контактный телефон" />
+                        <TextBox x:Name="ContactPhoneTextBox" Grid.Row="7" Grid.Column="4" Margin="12,0,0,12" Padding="8" />
+
+                        <TextBlock Grid.Row="8" VerticalAlignment="Center" Text="Папка сохранения" />
+                        <StackPanel Grid.Row="8" Grid.Column="1" Grid.ColumnSpan="4" Margin="12,0,0,0">
+                            <TextBox x:Name="OutputDirectoryTextBox" Padding="8" IsReadOnly="True" />
+                            <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                                <Button x:Name="ChooseFolderButton"
+                                        Width="180"
+                                        Padding="12,8"
+                                        Background="#C9A66B"
+                                        BorderBrush="#C9A66B"
+                                        Click="ChooseFolderButton_Click"
+                                        Content="Выбрать папку" />
+                                <TextBlock x:Name="TemplatePathTextBlock"
+                                           Margin="16,8,0,0"
+                                           Foreground="#6B5B45"
+                                           TextWrapping="Wrap" />
+                            </StackPanel>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <Border Margin="0,24,0,0"
+                        Padding="20"
+                        Background="#FFFDFC"
+                        BorderBrush="#D9CFBF"
+                        BorderThickness="1"
+                        CornerRadius="18">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Margin="0,0,0,18"
+                                   FontSize="20"
+                                   FontWeight="SemiBold"
+                                   Foreground="#332A1E"
+                                   Text="Основной текст письма" />
+
                         <TextBox x:Name="LetterBodyTextBox"
-                                 Grid.Row="7"
-                                 Grid.Column="1"
-                                 Margin="12,0,0,12"
-                                 Padding="8"
+                                 Grid.Row="1"
+                                 MinHeight="260"
+                                 Padding="12"
                                  AcceptsReturn="True"
-                                 Height="220"
                                  VerticalScrollBarVisibility="Auto"
                                  TextWrapping="Wrap" />
 
-                        <TextBlock Grid.Row="8"
-                                   Grid.ColumnSpan="2"
-                                   Margin="0,8,0,0"
+                        <TextBlock Grid.Row="2"
+                                   Margin="0,12,0,0"
                                    Foreground="#6B5B45"
                                    TextWrapping="Wrap"
-                                   Text="{}Совет: для многоабзацного текста используйте пустую строку между абзацами. Сервис разложит {LETTER_BODY} в несколько абзацев документа." />
+                                   Text="Текст автоматически раскладывается по трем строкам макета, чтобы не ломать верстку шаблона." />
                     </Grid>
                 </Border>
-
-                <Border Grid.Column="2"
-                        Padding="20"
-                        Background="#FFFDFC"
-                        BorderBrush="#D9CFBF"
-                        BorderThickness="1"
-                        CornerRadius="18">
-                    <Grid>
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                        </Grid.RowDefinitions>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="170" />
-                            <ColumnDefinition Width="*" />
-                        </Grid.ColumnDefinitions>
-
-                        <TextBlock Grid.ColumnSpan="2"
-                                   Margin="0,0,0,18"
-                                   FontSize="20"
-                                   FontWeight="SemiBold"
-                                   Foreground="#332A1E"
-                                   Text="Отправитель и сохранение" />
-
-                        <TextBlock Grid.Row="1" VerticalAlignment="Center" Text="Подписант" />
-                        <TextBox x:Name="SenderNameTextBox" Grid.Row="1" Grid.Column="1" Margin="12,0,0,12" Padding="8" />
-
-                        <TextBlock Grid.Row="2" VerticalAlignment="Center" Text="Должность отправителя" />
-                        <TextBox x:Name="SenderPostTextBox" Grid.Row="2" Grid.Column="1" Margin="12,0,0,12" Padding="8" />
-
-                        <TextBlock Grid.Row="3" VerticalAlignment="Top" Margin="0,8,0,0" Text="Контакты" />
-                        <TextBox x:Name="ContactInfoTextBox"
-                                 Grid.Row="3"
-                                 Grid.Column="1"
-                                 Margin="12,0,0,12"
-                                 Padding="8"
-                                 Height="100"
-                                 AcceptsReturn="True"
-                                 VerticalScrollBarVisibility="Auto"
-                                 TextWrapping="Wrap" />
-
-                        <TextBlock Grid.Row="4" VerticalAlignment="Center" Text="Папка сохранения" />
-                        <StackPanel Grid.Row="4" Grid.Column="1" Margin="12,0,0,12">
-                            <TextBox x:Name="OutputDirectoryTextBox" Padding="8" IsReadOnly="True" />
-                            <Button x:Name="ChooseFolderButton"
-                                    Width="180"
-                                    Margin="0,10,0,0"
-                                    Padding="12,8"
-                                    HorizontalAlignment="Left"
-                                    Background="#C9A66B"
-                                    BorderBrush="#C9A66B"
-                                    Click="ChooseFolderButton_Click"
-                                    Content="Выбрать папку" />
-                        </StackPanel>
-
-                        <TextBlock Grid.Row="5" VerticalAlignment="Center" Text="Шаблон" />
-                        <TextBlock x:Name="TemplatePathTextBlock"
-                                   Grid.Row="5"
-                                   Grid.Column="1"
-                                   Margin="12,4,0,12"
-                                   Foreground="#6B5B45"
-                                   TextWrapping="Wrap" />
-
-                        <Border Grid.Row="6"
-                                Grid.ColumnSpan="2"
-                                Margin="0,4,0,0"
-                                Padding="16"
-                                Background="#F7F1E7"
-                                CornerRadius="12">
-                            <StackPanel>
-                                <TextBlock FontWeight="SemiBold" Text="Поддерживаемые плейсхолдеры" />
-                                <TextBlock Margin="0,8,0,0"
-                                           TextWrapping="Wrap"
-                                           Text="{}{RECIPIENT_POST}, {RECIPIENT_NAME}, {RECIPIENT_ORG}, {LETTER_DATE}, {LETTER_NUMBER}, {LETTER_SUBJECT}, {LETTER_BODY}, {SENDER_NAME}, {SENDER_POST}, {CONTACT_INFO}" />
-                            </StackPanel>
-                        </Border>
-                    </Grid>
-                </Border>
-            </Grid>
+            </StackPanel>
         </ScrollViewer>
 
         <Border Grid.Row="2"
