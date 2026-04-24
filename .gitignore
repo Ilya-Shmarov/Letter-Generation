@@ -1,0 +1,6 @@
+bin/
+obj/
+.vs/
+LetterGenerator/Output/
+~$*.docx
+Letter_*.docx

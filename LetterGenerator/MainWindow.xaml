@@ -1,0 +1,253 @@
+<Window x:Class="LetterGenerator.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="Генератор писем DOCX"
+        Height="820"
+        Width="980"
+        MinHeight="760"
+        MinWidth="900"
+        WindowStartupLocation="CenterScreen">
+    <Grid Background="#F4F1EA">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Border Margin="24,24,24,12"
+                Padding="24"
+                Background="#FFFDFC"
+                BorderBrush="#D9CFBF"
+                BorderThickness="1"
+                CornerRadius="18">
+            <StackPanel>
+                <TextBlock FontSize="28"
+                           FontWeight="SemiBold"
+                           Foreground="#332A1E"
+                           Text="Автоматическая генерация писем" />
+                <TextBlock Margin="0,8,0,0"
+                           FontSize="15"
+                           Foreground="#6B5B45"
+                           TextWrapping="Wrap"
+                           Text="Заполните реквизиты письма, выберите папку сохранения и создайте новый DOCX на основе шаблона Open XML." />
+            </StackPanel>
+        </Border>
+
+        <ScrollViewer Grid.Row="1"
+                      Margin="24,0,24,12"
+                      VerticalScrollBarVisibility="Auto">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="32" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0"
+                        Padding="20"
+                        Background="#FFFDFC"
+                        BorderBrush="#D9CFBF"
+                        BorderThickness="1"
+                        CornerRadius="18">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="170" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Grid.ColumnSpan="2"
+                                   Margin="0,0,0,18"
+                                   FontSize="20"
+                                   FontWeight="SemiBold"
+                                   Foreground="#332A1E"
+                                   Text="Данные адресата" />
+
+                        <TextBlock Grid.Row="1" VerticalAlignment="Center" Text="Должность" />
+                        <TextBox x:Name="RecipientPostTextBox" Grid.Row="1" Grid.Column="1" Margin="12,0,0,12" Padding="8" />
+
+                        <TextBlock Grid.Row="2" VerticalAlignment="Center" Text="ФИО" />
+                        <TextBox x:Name="RecipientNameTextBox" Grid.Row="2" Grid.Column="1" Margin="12,0,0,12" Padding="8" />
+
+                        <TextBlock Grid.Row="3" VerticalAlignment="Center" Text="Организация" />
+                        <TextBox x:Name="RecipientOrganizationTextBox" Grid.Row="3" Grid.Column="1" Margin="12,0,0,12" Padding="8" />
+
+                        <TextBlock Grid.Row="4" VerticalAlignment="Center" Text="Дата письма" />
+                        <DatePicker x:Name="LetterDatePicker" Grid.Row="4" Grid.Column="1" Margin="12,0,0,12" SelectedDateFormat="Short" />
+
+                        <TextBlock Grid.Row="5" VerticalAlignment="Center" Text="Номер письма" />
+                        <TextBox x:Name="LetterNumberTextBox" Grid.Row="5" Grid.Column="1" Margin="12,0,0,12" Padding="8" />
+
+                        <TextBlock Grid.Row="6" VerticalAlignment="Center" Text="Тема" />
+                        <TextBox x:Name="LetterSubjectTextBox" Grid.Row="6" Grid.Column="1" Margin="12,0,0,12" Padding="8" />
+
+                        <TextBlock Grid.Row="7" VerticalAlignment="Top" Margin="0,8,0,0" Text="Текст письма" />
+                        <TextBox x:Name="LetterBodyTextBox"
+                                 Grid.Row="7"
+                                 Grid.Column="1"
+                                 Margin="12,0,0,12"
+                                 Padding="8"
+                                 AcceptsReturn="True"
+                                 Height="220"
+                                 VerticalScrollBarVisibility="Auto"
+                                 TextWrapping="Wrap" />
+
+                        <TextBlock Grid.Row="8"
+                                   Grid.ColumnSpan="2"
+                                   Margin="0,8,0,0"
+                                   Foreground="#6B5B45"
+                                   TextWrapping="Wrap"
+                                   Text="{}Совет: для многоабзацного текста используйте пустую строку между абзацами. Сервис разложит {LETTER_BODY} в несколько абзацев документа." />
+                    </Grid>
+                </Border>
+
+                <Border Grid.Column="2"
+                        Padding="20"
+                        Background="#FFFDFC"
+                        BorderBrush="#D9CFBF"
+                        BorderThickness="1"
+                        CornerRadius="18">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="170" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Grid.ColumnSpan="2"
+                                   Margin="0,0,0,18"
+                                   FontSize="20"
+                                   FontWeight="SemiBold"
+                                   Foreground="#332A1E"
+                                   Text="Отправитель и сохранение" />
+
+                        <TextBlock Grid.Row="1" VerticalAlignment="Center" Text="Подписант" />
+                        <TextBox x:Name="SenderNameTextBox" Grid.Row="1" Grid.Column="1" Margin="12,0,0,12" Padding="8" />
+
+                        <TextBlock Grid.Row="2" VerticalAlignment="Center" Text="Должность отправителя" />
+                        <TextBox x:Name="SenderPostTextBox" Grid.Row="2" Grid.Column="1" Margin="12,0,0,12" Padding="8" />
+
+                        <TextBlock Grid.Row="3" VerticalAlignment="Top" Margin="0,8,0,0" Text="Контакты" />
+                        <TextBox x:Name="ContactInfoTextBox"
+                                 Grid.Row="3"
+                                 Grid.Column="1"
+                                 Margin="12,0,0,12"
+                                 Padding="8"
+                                 Height="100"
+                                 AcceptsReturn="True"
+                                 VerticalScrollBarVisibility="Auto"
+                                 TextWrapping="Wrap" />
+
+                        <TextBlock Grid.Row="4" VerticalAlignment="Center" Text="Папка сохранения" />
+                        <StackPanel Grid.Row="4" Grid.Column="1" Margin="12,0,0,12">
+                            <TextBox x:Name="OutputDirectoryTextBox" Padding="8" IsReadOnly="True" />
+                            <Button x:Name="ChooseFolderButton"
+                                    Width="180"
+                                    Margin="0,10,0,0"
+                                    Padding="12,8"
+                                    HorizontalAlignment="Left"
+                                    Background="#C9A66B"
+                                    BorderBrush="#C9A66B"
+                                    Click="ChooseFolderButton_Click"
+                                    Content="Выбрать папку" />
+                        </StackPanel>
+
+                        <TextBlock Grid.Row="5" VerticalAlignment="Center" Text="Шаблон" />
+                        <TextBlock x:Name="TemplatePathTextBlock"
+                                   Grid.Row="5"
+                                   Grid.Column="1"
+                                   Margin="12,4,0,12"
+                                   Foreground="#6B5B45"
+                                   TextWrapping="Wrap" />
+
+                        <Border Grid.Row="6"
+                                Grid.ColumnSpan="2"
+                                Margin="0,4,0,0"
+                                Padding="16"
+                                Background="#F7F1E7"
+                                CornerRadius="12">
+                            <StackPanel>
+                                <TextBlock FontWeight="SemiBold" Text="Поддерживаемые плейсхолдеры" />
+                                <TextBlock Margin="0,8,0,0"
+                                           TextWrapping="Wrap"
+                                           Text="{}{RECIPIENT_POST}, {RECIPIENT_NAME}, {RECIPIENT_ORG}, {LETTER_DATE}, {LETTER_NUMBER}, {LETTER_SUBJECT}, {LETTER_BODY}, {SENDER_NAME}, {SENDER_POST}, {CONTACT_INFO}" />
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </Border>
+            </Grid>
+        </ScrollViewer>
+
+        <Border Grid.Row="2"
+                Margin="24,0,24,24"
+                Padding="20"
+                Background="#FFFDFC"
+                BorderBrush="#D9CFBF"
+                BorderThickness="1"
+                CornerRadius="18">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock FontWeight="SemiBold" Foreground="#332A1E" Text="Статус" />
+                    <TextBlock x:Name="StatusTextBlock"
+                               Margin="0,6,0,0"
+                               Foreground="#6B5B45"
+                               Text="Готово к генерации документа." />
+                    <TextBlock x:Name="GeneratedFilePathTextBlock"
+                               Margin="0,6,0,0"
+                               Foreground="#8C5C19"
+                               TextWrapping="Wrap" />
+                </StackPanel>
+
+                <Button x:Name="OpenFileButton"
+                        Grid.Column="1"
+                        Width="150"
+                        Margin="12,0,0,0"
+                        Padding="16,10"
+                        IsEnabled="False"
+                        Background="#E6D8BF"
+                        BorderBrush="#D9CFBF"
+                        Click="OpenFileButton_Click"
+                        Content="Открыть файл" />
+
+                <Button x:Name="GenerateButton"
+                        Grid.Column="2"
+                        Width="220"
+                        Margin="12,0,0,0"
+                        Padding="18,10"
+                        Background="#7A4B2A"
+                        Foreground="White"
+                        BorderBrush="#7A4B2A"
+                        Click="GenerateButton_Click"
+                        Content="Сгенерировать документ" />
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
